@@ -24,7 +24,7 @@ Example:
           ]
         },
         "txn_desc": {
-          "mode": "1001",
+          "mode": "STRICT",
           "rules": [ [ "=~", "YOUR LANDLORD'S NAME" ] ]
         }
       },
@@ -46,7 +46,7 @@ Each object above takes an array of arrays containing an operator and a value.
 The allowed operators for numbers are: `=`, `!=`, `>`, `<`, `>=`, `<=`.
 The allowed operators for strings are: `=`, `!=`, `=~` (matches), '!~` (doesn't match)
 
-If the `mode` is not given or is set to `1001` (strict), all rules for a given property have to match. If it's set to `1002` (flex), one of the rules has to match.
+If the `mode` is not given or is set to `STRICT` (strict), all rules for a given property have to match. If it's set to `FLEX` (flex), one of the rules has to match.
 
 ### Examples:
 
@@ -57,7 +57,7 @@ If the `mode` is not given or is set to `1001` (strict), all rules for a given p
           ]
         },
         "txn_desc": {
-          "mode": "1001",
+          "mode": "STRICT",
           "rules": [ [ "=~", "YOUR LANDLORD'S NAME" ] ]
         }
 ```
@@ -67,7 +67,7 @@ For example it will match the following: `£1500 SO YOUR LOUR LANDLORD'S NAME`
 But not the following: `£100 SO SOME OTHER STANDING ORDER`
 
 ```
-"txn_amount_debit": { "mode": "1001", rules: [ [ ">=", 100 ], [ "<=", 200 ] ] }
+"txn_amount_debit": { "mode": "STRICT", rules: [ [ ">=", 100 ], [ "<=", 200 ] ] }
 ```
 
 This will match all transactions whose debit amount is between £100 and £200 inclusive.
@@ -78,7 +78,7 @@ But not `MORE PLUSHIES DEB £1000`
 
 ```
        "txn_desc": {
-          "mode": 1002,
+          "mode": "FLEX",
           "rules": [
             ["=~", "VIRGIN MEDIA"],
             ["=~", "BT"]
